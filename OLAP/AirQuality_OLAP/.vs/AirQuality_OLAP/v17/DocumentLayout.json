@@ -1,0 +1,66 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Users\\Desktop\\HCMUS_HK7\\3_BI\\DATH\\DATH\\OLAP\\AirQuality_OLAP\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{E566A995-5035-4556-8382-2F37779AAAD3}|AirQuality_OLAP\\AirQuality_OLAP.dwproj|D:\\Users\\Desktop\\HCMUS_HK7\\3_BI\\DATH\\DATH\\OLAP\\AirQuality_OLAP\\AirQuality_OLAP\\Air Quality DDS.cube||{B4191D15-2D32-45F2-906F-E91BBAAA6059}|Design",
+      "RelativeMoniker": "D:0:0:{E566A995-5035-4556-8382-2F37779AAAD3}|AirQuality_OLAP\\AirQuality_OLAP.dwproj|solutionrelative:AirQuality_OLAP\\Air Quality DDS.cube||{B4191D15-2D32-45F2-906F-E91BBAAA6059}|Design"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E566A995-5035-4556-8382-2F37779AAAD3}|AirQuality_OLAP\\AirQuality_OLAP.dwproj|D:\\Users\\Desktop\\HCMUS_HK7\\3_BI\\DATH\\DATH\\OLAP\\AirQuality_OLAP\\AirQuality_OLAP\\County Dimension.dim||{B4191D15-2D32-45F2-906F-E91BBAAA6059}|Design",
+      "RelativeMoniker": "D:0:0:{E566A995-5035-4556-8382-2F37779AAAD3}|AirQuality_OLAP\\AirQuality_OLAP.dwproj|solutionrelative:AirQuality_OLAP\\County Dimension.dim||{B4191D15-2D32-45F2-906F-E91BBAAA6059}|Design"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E566A995-5035-4556-8382-2F37779AAAD3}|AirQuality_OLAP\\AirQuality_OLAP.dwproj|D:\\Users\\Desktop\\HCMUS_HK7\\3_BI\\DATH\\DATH\\OLAP\\AirQuality_OLAP\\AirQuality_OLAP\\Date Dimension.dim||{B4191D15-2D32-45F2-906F-E91BBAAA6059}|Design",
+      "RelativeMoniker": "D:0:0:{E566A995-5035-4556-8382-2F37779AAAD3}|AirQuality_OLAP\\AirQuality_OLAP.dwproj|solutionrelative:AirQuality_OLAP\\Date Dimension.dim||{B4191D15-2D32-45F2-906F-E91BBAAA6059}|Design"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "County Dimension.dim [Design]",
+              "DocumentMoniker": "D:\\Users\\Desktop\\HCMUS_HK7\\3_BI\\DATH\\DATH\\OLAP\\AirQuality_OLAP\\AirQuality_OLAP\\County Dimension.dim",
+              "RelativeDocumentMoniker": "AirQuality_OLAP\\County Dimension.dim",
+              "ToolTip": "D:\\Users\\Desktop\\HCMUS_HK7\\3_BI\\DATH\\DATH\\OLAP\\AirQuality_OLAP\\AirQuality_OLAP\\County Dimension.dim [Design]",
+              "RelativeToolTip": "AirQuality_OLAP\\County Dimension.dim [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2024-12-16T13:45:29.671Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Date Dimension.dim [Design]",
+              "DocumentMoniker": "D:\\Users\\Desktop\\HCMUS_HK7\\3_BI\\DATH\\DATH\\OLAP\\AirQuality_OLAP\\AirQuality_OLAP\\Date Dimension.dim",
+              "RelativeDocumentMoniker": "AirQuality_OLAP\\Date Dimension.dim",
+              "ToolTip": "D:\\Users\\Desktop\\HCMUS_HK7\\3_BI\\DATH\\DATH\\OLAP\\AirQuality_OLAP\\AirQuality_OLAP\\Date Dimension.dim [Design]",
+              "RelativeToolTip": "AirQuality_OLAP\\Date Dimension.dim [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2024-12-11T08:52:17.405Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Air Quality DDS.cube [Design]",
+              "DocumentMoniker": "D:\\Users\\Desktop\\HCMUS_HK7\\3_BI\\DATH\\DATH\\OLAP\\AirQuality_OLAP\\AirQuality_OLAP\\Air Quality DDS.cube",
+              "RelativeDocumentMoniker": "AirQuality_OLAP\\Air Quality DDS.cube",
+              "ToolTip": "D:\\Users\\Desktop\\HCMUS_HK7\\3_BI\\DATH\\DATH\\OLAP\\AirQuality_OLAP\\AirQuality_OLAP\\Air Quality DDS.cube [Design]",
+              "RelativeToolTip": "AirQuality_OLAP\\Air Quality DDS.cube [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2024-12-10T03:52:09.962Z",
+              "EditorCaption": " [Design]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

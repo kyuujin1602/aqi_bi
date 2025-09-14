@@ -1,0 +1,82 @@
+﻿<DeploymentSnapshot xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0">
+  <Target>
+    <Database>AirQuality_OLAP</Database>
+    <Server>localhost</Server>
+    <ConnectionString>Data Source=localhost;Timeout=0</ConnectionString>
+  </Target>
+  <Options>
+    <TransactionalDeployment>false</TransactionalDeployment>
+    <PartitionDeployment>DeployPartitions</PartitionDeployment>
+    <RoleDeployment>DeployRolesRetainMembers</RoleDeployment>
+    <ProcessingOption>DoNotProcess</ProcessingOption>
+    <OutputScript></OutputScript>
+    <ImpactAnalysisFile></ImpactAnalysisFile>
+    <ConfigurationSettingsDeployment>Deploy</ConfigurationSettingsDeployment>
+    <OptimizationSettingsDeployment>Deploy</OptimizationSettingsDeployment>
+    <WriteBackTableCreation>UseExisting</WriteBackTableCreation>
+  </Options>
+  <Snapshot>
+    <ObjectSnapshots>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.RelationalDataSource</Type>
+        <TimeStamp>zMC5nhGh9HiuJSmt4QwwQYA+Z8c=12/7/2024 5:05:48 PM12/7/2024 5:05:48 PM</TimeStamp>
+        <ID>
+          <String>Air Quality DDS</String>
+        </ID>
+      </ObjectSnapshot>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.DataSourceView</Type>
+        <TimeStamp>kUrw+Xg5HETPr0uBPu4wSMoik1c=12/7/2024 5:06:12 PM12/7/2024 5:06:12 PM</TimeStamp>
+        <ID>
+          <String>Air Quality DDS</String>
+        </ID>
+      </ObjectSnapshot>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.Dimension</Type>
+        <TimeStamp>l/tAHybblXP8+ult7LuxkU97UYo=12/7/2024 8:59:56 PM12/7/2024 5:08:45 PM</TimeStamp>
+        <ID>
+          <String>AQI Category Dim</String>
+        </ID>
+      </ObjectSnapshot>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.Dimension</Type>
+        <TimeStamp>QaVM0CO2xdoXy+NoVIcW7j9wrK4=12/8/2024 1:55:07 PM12/7/2024 5:08:45 PM</TimeStamp>
+        <ID>
+          <String>Date Dimension</String>
+        </ID>
+      </ObjectSnapshot>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.Dimension</Type>
+        <TimeStamp>6v43h7K0iWnx6KuMODixwPqI1eo=12/7/2024 9:30:38 PM12/7/2024 5:08:45 PM</TimeStamp>
+        <ID>
+          <String>Defining Para Dim</String>
+        </ID>
+      </ObjectSnapshot>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.Dimension</Type>
+        <TimeStamp>hKjr3/kR4opmql5jQ5jOcbck9lc=12/16/2024 8:45:48 PM12/7/2024 5:08:45 PM</TimeStamp>
+        <ID>
+          <String>County Dimension</String>
+        </ID>
+      </ObjectSnapshot>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.Cube</Type>
+        <TimeStamp>qlpzwSG6fUICy30v1fiYkkd+4Tc=12/16/2024 8:45:48 PM12/7/2024 5:08:45 PMd2/ffdldcBJeCMXZqkKqvppsjuk=12/16/2024 10:15:41 AM12/7/2024 5:08:45 PM</TimeStamp>
+        <ID>
+          <String>Air Quality DDS</String>
+        </ID>
+      </ObjectSnapshot>
+    </ObjectSnapshots>
+    <DatabaseSnapshot>
+      <Type>Microsoft.AnalysisServices.Database</Type>
+      <TimeStamp>T7pK5lpLioxBSdWCn4qsj/1jEIk=12/7/2024 5:05:10 PM12/7/2024 5:05:09 PM</TimeStamp>
+      <ID>
+        <String>AirQuality_OLAP</String>
+      </ID>
+    </DatabaseSnapshot>
+    <Granularity>Coarse</Granularity>
+  </Snapshot>
+  <AssemblyLocations />
+  <ProcessingComplete>true</ProcessingComplete>
+  <LastDeployed>2024-12-17T02:59:56.23Z</LastDeployed>
+</DeploymentSnapshot>

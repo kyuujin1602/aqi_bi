@@ -1,0 +1,164 @@
+﻿--Q1 Report the min and max of AQI value for each State during each quarter of years.
+SELECT
+    NON EMPTY
+    {
+        [County Dimension].[State Name].[State Name].Members *
+        [Date Dimension].[Year].[Year].Members *
+        [Date Dimension].[Quater].[Quater].Members
+    } ON 1, 
+    NON EMPTY {
+        [Measures].[Minimum AQI],
+        [Measures].[Maximum AQI]
+    } ON 0
+FROM [Air Quality DDS]
+
+--Q2 Report the mean and the standard deviation of AQI value for each State during each quarter of years.
+SELECT
+   NON EMPTY
+   FILTER(
+        {
+            [County Dimension].[State Name].[State Name].Members *
+            [Date Dimension].[Year].[Year].Members *
+            [Date Dimension].[Quater].[Quater].Members
+        },
+        NOT (
+            IsEmpty([Measures].[Mean])) -- không hiển thị những giá trị null
+    ) ON 1,
+    {
+		[Measures].[Mean],
+        [Measures].[StdevAQI]
+    } ON 0
+FROM [Air Quality DDS]
+
+--Q3 Report the number of days, and the mean AQI value where the air quality is rated as "very unhealthy" or worse for each State and County.
+SELECT 
+    {[AQI Fact Table Count], [Measures].[Mean]} ON COLUMNS,
+    FILTER(
+        CROSSJOIN(
+            [County Dimension].[State Name].Members, 
+            [County Dimension].[County Name].Members
+        ),
+        ([County Dimension].[State Name].CurrentMember.Level.Ordinal > 0) -- Bỏ All
+        AND NOT ISEMPTY([Measures].[AQI]) -- Bỏ Null AQI
+    ) ON ROWS
+FROM [Air Quality DDS]
+WHERE 
+    ([AQI Category Dim].[Category SK].[Category SK].&[5]:[6])  -- Lọc theo CategorySK > 4
+
+--Q4 For the four following states: Hawaii, Alaska, Illinois and Delaware, count the number of days in each air quality Category (Good, Moderate,etc.) by County.
+SELECT 
+    {
+        [Measures].[AQI Fact Table Count]  -- Số ngày
+    } ON COLUMNS,
+    NONEMPTY(
+        CROSSJOIN(
+            FILTER(
+                [County Dimension].[State Name].Members, 
+				[County Dimension].[State Name].CurrentMember.Name = "Hawaii"  -- Lọc chỉ State = Alabama
+                OR [County Dimension].[State Name].CurrentMember.Name = "Alaska"
+				OR [County Dimension].[State Name].CurrentMember.Name = "Illinois"
+				OR [County Dimension].[State Name].CurrentMember.Name = "Delaware"
+            ),
+            [County Dimension].[County Name].Members,  -- County
+            [AQI Category Dim].[Levels Of Concern].Members  -- Levels of Concern
+        ),
+        [Measures].[AQI Fact Table Count]  -- Chỉ lọc ra các giá trị có AQI Fact Table Count
+    ) ON ROWS
+FROM 
+    [Air Quality DDS]
+
+--Q5 For the four following states: Hawaii, Alaska, Illinois and Delaware, compute the mean AQI value by quarters.
+SELECT
+	NON EMPTY
+	{
+		[Date Dimension].[Year].[Year].Members*
+		[Date Dimension].[Quater].[Quater].Members
+	} ON COLUMNS,
+	NON EMPTY
+	FILTER([County Dimension].[State Name].Members,
+	[County Dimension].[State Name].CURRENTMEMBER.NAME = "Alaska"
+	OR [County Dimension].[State Name].CURRENTMEMBER.NAME = "Hawaii"
+	OR [County Dimension].[State Name].CURRENTMEMBER.NAME = "Illinois"
+	OR [County Dimension].[State Name].CURRENTMEMBER.NAME = "Delaware") ON ROWS
+FROM [Air Quality DDS]
+WHERE
+	([Measures].[Mean]);
+
+--Q9 Report the mean, the standard deviation, min and max of AQI value group by State and County during each quarter of the year.
+SELECT
+    NON EMPTY
+    FILTER(
+        {
+            [County Dimension].[State Name].[State Name].Members *
+            [County Dimension].[County Name].[County Name].Members *
+            [Date Dimension].[Year].[Year].Members *
+            [Date Dimension].[Quater].[Quater].Members
+        },
+        NOT (
+            IsEmpty([Measures].[Mean]))
+    ) ON 1, -- không hiển thị những giá trị null
+    NON EMPTY {
+		[Measures].[Mean],
+        [Measures].[Minimum AQI],
+        [Measures].[Maximum AQI],
+        [Measures].[StdevAQI]
+    } ON 0
+FROM [Air Quality DDS]
+
+--Q10 Report the mean AQI value by State, Category, DayLightSaving over years.
+SELECT 
+    {[AQI Fact Table Count], [Measures].[Mean]} ON COLUMNS,
+    FILTER(
+		CROSSJOIN(
+			CROSSJOIN(
+				CROSSJOIN(
+					[County Dimension].[State Name].Members, 
+					[AQI Category Dim].[Levels Of Concern].Members
+				),
+				[Date Dimension].[Day Light Saving].Members
+			),
+			[Date Dimension].[Year].Members
+		),
+        ([County Dimension].[State Name].CurrentMember.Level.Ordinal > 0)         -- Bỏ All State Name
+		AND ([Date Dimension].[Day Light Saving].CurrentMember.Level.Ordinal > 0) -- Bỏ All Day Light Saving
+		AND ([AQI Category Dim].[Levels Of Concern].CurrentMember.Level.Ordinal > 0) -- Bỏ All Levels Of Concern
+		AND ([Date Dimension].[Year].CurrentMember.Level.Ordinal > 0)                -- Bỏ All Year
+        AND NOT ISEMPTY([Measures].[AQI]) -- Bỏ Null AQI
+    ) ON ROWS
+FROM [Air Quality DDS]
+
+--Q11 Count the number of days by State, Category in each month.
+SELECT
+    {
+        [Measures].[AQI Fact Table Count]  -- Số ngày
+    } ON COLUMNS,
+    NONEMPTY(
+        CROSSJOIN(
+            FILTER(
+                [County Dimension].[State Name].Members, 
+                [County Dimension].[State Name].CurrentMember.Level.Ordinal > 0  -- Loại bỏ All
+            ),
+			FILTER(
+				[AQI Category Dim].[Levels Of Concern].Members,
+				[AQI Category Dim].[Levels Of Concern].CurrentMember.Level.Ordinal > 0 -- Loại bỏ All
+			),
+            [Date Dimension].[Hierarchy YearMonth].Members  -- Dùng phân cấp YearMonth
+        )
+    ) ON ROWS
+FROM 
+    [Air Quality DDS]
+
+--Q12 Report the number of days by Category and Defining Parameter.
+SELECT 
+    {
+        [Measures].[AQI Fact Table Count]  -- Đếm số ngày
+    } ON COLUMNS,
+    NONEMPTY(
+        CROSSJOIN(
+            [AQI Category Dim].[Levels Of Concern].Members,  -- Levels Of Concern
+            [Defining Para Dim].[Param Name].Members  -- Param Name
+        ),
+        [Measures].[AQI Fact Table Count]  -- Chỉ lọc ra các giá trị có AQI Fact Table Count
+    ) ON ROWS
+FROM 
+    [Air Quality DDS]

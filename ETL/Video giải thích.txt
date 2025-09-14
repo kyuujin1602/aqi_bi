@@ -1,0 +1,6 @@
+Load dữ liệu từ Source vào Stage, NDS: 
+https://youtu.be/7fy7W5uf9cs?si=_2387H85c96V3BZs
+Giải thích các component trong Source - Stage - NDS: 
+https://youtu.be/lqe5-Fn2rbc?si=L5bUGO0q6_QSu9Tj
+Load dữ liệu từ NDS vào DDS: 
+https://youtu.be/OQTo5_nZTDE?si=H6zTDYP4Lf3qJYts
